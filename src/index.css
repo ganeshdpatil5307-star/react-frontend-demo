@@ -1,5 +1,5 @@
 :root {
-  --bg: #f6f7fb;
+  --bg: #e8f7f1;
   --surface: #ffffff;
   --text: #1c1f2a;
   --muted: #646b7d;
@@ -19,8 +19,8 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #0f1117;
-  --surface: #181b24;
+  --bg: #0b1a17;
+  --surface: #13241f;
   --text: #e7e9ef;
   --muted: #9aa1b2;
   --border: #2a2f3c;
@@ -203,14 +203,21 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1.15rem;
   border: 1px solid transparent;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, var(--accent));
+  color: #ffffff;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 2px 6px rgb(16 185 129 / 30%);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgb(16 185 129 / 35%);
 }
 
 .btn:disabled {
@@ -222,6 +229,56 @@ button:focus-visible {
   background: transparent;
   color: var(--text);
   border-color: var(--border);
+  box-shadow: none;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  box-shadow: none;
+  border-color: #10b981;
+}
+
+/* Hero banner */
+.hero {
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #10b981 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.hero p {
+  margin: 0.5rem 0 0;
+  opacity: 0.92;
+}
+
+/* What's New */
+.whats-new {
+  border-left: 4px solid #10b981;
+}
+
+.whats-new__list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.whats-new__list li {
+  padding: 0.15rem 0;
+}
+
+.whats-new__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.whats-new__count {
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .btn--sm {

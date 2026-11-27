@@ -3,6 +3,7 @@ import { Header } from './components/Header'
 import { ProductTable } from './components/ProductTable'
 import { StatCards } from './components/StatCards'
 import { TaskBoard } from './components/TaskBoard'
+import { WhatsNew } from './components/WhatsNew'
 import { config } from './config'
 import { initialTasks, products, stats } from './data/sampleData'
 import { useTheme } from './hooks/useTheme'
@@ -14,10 +15,11 @@ export default function App() {
     <>
       <Header theme={theme} onToggleTheme={toggle} />
       <main className="container main">
-        <div className="intro">
-          <h1>Dashboard</h1>
-          <p className="muted">A lightweight React + TypeScript + Vite demo running on local sample data.</p>
+        <div className="intro hero">
+          <h1>🚀 Welcome to the Live Dashboard</h1>
+          <p>A lightweight React + TypeScript + Vite demo running on local sample data — now with a fresh look.</p>
         </div>
+        <WhatsNew />
         <StatCards stats={stats} />
         <ProductTable products={products} />
         <div className="grid-2">

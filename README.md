@@ -4,6 +4,7 @@ A small, production-ready **React + TypeScript + Vite** app. It shows a responsi
 
 The build output is plain static files (`dist/`), so it deploys to any static host or runs in a small Docker image with nginx.
 
+- [What's new in v1.1.0](#whats-new-in-v110)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Local setup](#local-setup)
@@ -12,6 +13,19 @@ The build output is plain static files (`dist/`), so it deploys to any static ho
 - [Docker](#docker)
 - [Deployment](#deployment)
 - [Platform support and limitations](#platform-support-and-limitations)
+
+## What's new in v1.1.0
+
+Visible homepage updates (easy to spot after a deploy):
+
+- **New heading:** "🚀 Welcome to the Live Dashboard" inside a green-to-indigo gradient hero banner (was a plain "Dashboard" title).
+- **New background colour:** the light theme now uses a soft mint background (`#e8f7f1`); the dark theme uses a deep green tint.
+- **Restyled buttons:** all primary buttons are now rounded pills with a green→indigo gradient and a small hover lift; ghost buttons get a green border on hover.
+- **New "What's New in v1.1" section** at the top of the page (`src/components/WhatsNew.tsx`) listing these changes.
+- **New interactive feature:** a **👍 Like this update** button with a live like counter and a **Reset** button.
+- **Version bump:** the footer now shows `v1.1.0`.
+
+All existing features (stat cards, product table, modal, task board, contact form, theme toggle) are unchanged.
 
 ## Tech stack
 
@@ -33,7 +47,7 @@ react-frontend-demo/
 ├── nginx/default.conf.template    # nginx config used by the Docker image
 ├── public/favicon.svg
 ├── src/
-│   ├── components/                # Header, StatCards, ProductTable, Modal, TaskBoard, ContactForm
+│   ├── components/                # Header, WhatsNew, StatCards, ProductTable, Modal, TaskBoard, ContactForm
 │   ├── data/sampleData.ts         # Typed sample data
 │   ├── hooks/useTheme.ts          # Light/dark theme with persistence
 │   ├── config.ts                  # The only place that reads env variables
